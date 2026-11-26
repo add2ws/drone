@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/rutis-pi-core",
+    "crates/rutis-pi-llm",
+    "crates/rutis-pi-tools",
+    "crates/rutis-pi-rules",
+    "crates/rutis-pi-skills",
+    "crates/rutis-pi-mcp",
+    "crates/rutis-pi-tui",
+    "crates/rutis-pi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+
+[workspace.dependencies]
+rutis = "0.23"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util", "io-std", "time", "process", "sync", "fs", "signal", "net"] }
+tokio-util = "0.7"
+futures = "0.3"
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+rmcp = { version = "3.11", default-features = false, features = ["client", "transport-child-process", "transport-streamable-http-client-reqwest"] }
+ratatui = "0.29"
+crossterm = { version = "0.28", features = ["event-stream"] }
+clap = { version = "4", features = ["derive", "env"] }
+toml = "0.8"
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+tempfile = "3"
+
+rutis-pi-core = { path = "crates/rutis-pi-core" }
+rutis-pi-llm = { path = "crates/rutis-pi-llm" }
+rutis-pi-tools = { path = "crates/rutis-pi-tools" }
+rutis-pi-rules = { path = "crates/rutis-pi-rules" }
+rutis-pi-skills = { path = "crates/rutis-pi-skills" }
+rutis-pi-mcp = { path = "crates/rutis-pi-mcp" }
+rutis-pi-tui = { path = "crates/rutis-pi-tui" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,67 @@
+# rutis-pi 示例配置文件
+# 放置位置（优先级由高到低）：
+#   1. --config <path>
+#   2. <cwd>/.rutis-pi/config.toml
+#   3. ~/.rutis-pi/config.toml
+
+[llm]
+# 协议类型："openai"（OpenAI-compatible /chat/completions）或 "anthropic"（/v1/messages）
+protocol = "openai"
+base_url = "https://api.openai.com/v1"
+# 推荐通过环境变量注入密钥，也可直接填 api_key = "sk-..."
+api_key_env = "OPENAI_API_KEY"
+model = "gpt-4o-mini"
+max_tokens = 4096
+# temperature = 0.2
+max_retries = 2
+
+[agent]
+max_steps = 32
+bash_timeout_secs = 60
+# 可选：JSONL 会话持久化文件
+# session_path = ".rutis-pi/session.jsonl"
+# 可选：自定义基础 system prompt
+# base_system_prompt = "You are a concise Rust coding assistant."
+
+[plugins]
+# 每个功能均作为独立 rutis 插件挂载，可单独开关
+tools = true
+rules = true
+skills = true
+mcp = true
+
+[rules]
+include_global = true
+# filenames = ["AGENTS.md", "CLAUDE.md", "SYSTEM.md"]
+extra_paths = []
+max_file_bytes = 32768
+max_total_bytes = 98304
+refresh_on_step = true
+
+[skills]
+include_global = true
+extra_dirs = []
+refresh_on_step = true
+
+[mcp]
+connect_timeout_secs = 15
+call_timeout_secs = 60
+
+# Stdio MCP Server 示例：
+# [[mcp.servers]]
+# name = "filesystem"
+# enabled = true
+# type = "stdio"
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "."]
+# [mcp.servers.env]
+# NODE_ENV = "production"
+
+# Streamable HTTP MCP Server 示例：
+# [[mcp.servers]]
+# name = "remote"
+# enabled = true
+# type = "streamable_http"
+# url = "https://example.com/mcp"
+# [mcp.servers.headers]
+# Authorization = "Bearer YOUR_TOKEN"
