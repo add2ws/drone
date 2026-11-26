@@ -431,6 +431,139 @@ dependencies = [
 ]
 
 [[package]]
+name = "drone"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "dirs",
+ "drone-core",
+ "drone-llm",
+ "drone-mcp",
+ "drone-rules",
+ "drone-skills",
+ "drone-tools",
+ "drone-tui",
+ "rmcp",
+ "rutis",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "toml",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "drone-core"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "futures",
+ "rutis",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "drone-llm"
+version = "0.1.0"
+dependencies = [
+ "drone-core",
+ "futures",
+ "reqwest 0.12.28",
+ "rutis",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "drone-mcp"
+version = "0.1.0"
+dependencies = [
+ "drone-core",
+ "futures",
+ "http",
+ "rmcp",
+ "rutis",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "drone-rules"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "drone-core",
+ "rutis",
+ "serde",
+ "tempfile",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "drone-skills"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "drone-core",
+ "futures",
+ "rutis",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "drone-tools"
+version = "0.1.0"
+dependencies = [
+ "drone-core",
+ "futures",
+ "rutis",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
+name = "drone-tui"
+version = "0.1.0"
+dependencies = [
+ "crossterm",
+ "drone-core",
+ "drone-mcp",
+ "drone-rules",
+ "drone-skills",
+ "futures",
+ "ratatui",
+ "rutis",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "dyn-clone"
 version = "1.0.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1650,139 +1783,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "rutis-pi"
-version = "0.1.0"
-dependencies = [
- "clap",
- "dirs",
- "rmcp",
- "rutis",
- "rutis-pi-core",
- "rutis-pi-llm",
- "rutis-pi-mcp",
- "rutis-pi-rules",
- "rutis-pi-skills",
- "rutis-pi-tools",
- "rutis-pi-tui",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "toml",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "rutis-pi-core"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "chrono",
- "futures",
- "rutis",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror",
- "tokio",
- "tokio-util",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "rutis-pi-llm"
-version = "0.1.0"
-dependencies = [
- "futures",
- "reqwest 0.12.28",
- "rutis",
- "rutis-pi-core",
- "serde",
- "serde_json",
- "tokio",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
-name = "rutis-pi-mcp"
-version = "0.1.0"
-dependencies = [
- "futures",
- "http",
- "rmcp",
- "rutis",
- "rutis-pi-core",
- "serde",
- "serde_json",
- "tokio",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
-name = "rutis-pi-rules"
-version = "0.1.0"
-dependencies = [
- "dirs",
- "rutis",
- "rutis-pi-core",
- "serde",
- "tempfile",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "rutis-pi-skills"
-version = "0.1.0"
-dependencies = [
- "dirs",
- "futures",
- "rutis",
- "rutis-pi-core",
- "serde",
- "serde_json",
- "serde_yaml",
- "tempfile",
- "tokio",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
-name = "rutis-pi-tools"
-version = "0.1.0"
-dependencies = [
- "futures",
- "rutis",
- "rutis-pi-core",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-util",
-]
-
-[[package]]
-name = "rutis-pi-tui"
-version = "0.1.0"
-dependencies = [
- "crossterm",
- "futures",
- "ratatui",
- "rutis",
- "rutis-pi-core",
- "rutis-pi-mcp",
- "rutis-pi-rules",
- "rutis-pi-skills",
- "serde_json",
- "tokio",
 ]
 
 [[package]]

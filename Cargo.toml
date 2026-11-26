@@ -1,14 +1,14 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/rutis-pi-core",
-    "crates/rutis-pi-llm",
-    "crates/rutis-pi-tools",
-    "crates/rutis-pi-rules",
-    "crates/rutis-pi-skills",
-    "crates/rutis-pi-mcp",
-    "crates/rutis-pi-tui",
-    "crates/rutis-pi",
+    "crates/drone-core",
+    "crates/drone-llm",
+    "crates/drone-tools",
+    "crates/drone-rules",
+    "crates/drone-skills",
+    "crates/drone-mcp",
+    "crates/drone-tui",
+    "crates/drone",
 ]
 
 [workspace.package]
@@ -40,13 +40,13 @@ uuid = { version = "1", features = ["v4"] }
 chrono = { version = "0.4", features = ["serde"] }
 tempfile = "3"
 
-rutis-pi-core = { path = "crates/rutis-pi-core" }
-rutis-pi-llm = { path = "crates/rutis-pi-llm" }
-rutis-pi-tools = { path = "crates/rutis-pi-tools" }
-rutis-pi-rules = { path = "crates/rutis-pi-rules" }
-rutis-pi-skills = { path = "crates/rutis-pi-skills" }
-rutis-pi-mcp = { path = "crates/rutis-pi-mcp" }
-rutis-pi-tui = { path = "crates/rutis-pi-tui" }
+drone-core = { path = "crates/drone-core" }
+drone-llm = { path = "crates/drone-llm" }
+drone-tools = { path = "crates/drone-tools" }
+drone-rules = { path = "crates/drone-rules" }
+drone-skills = { path = "crates/drone-skills" }
+drone-mcp = { path = "crates/drone-mcp" }
+drone-tui = { path = "crates/drone-tui" }
 
 [profile.release]
 opt-level = "z"

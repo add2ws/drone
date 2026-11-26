@@ -3,7 +3,7 @@
 *.pdb
 .env
 .env.*
-rutis-pi.toml
+drone.toml
 *.local.toml
 .DS_Store
 .idea/

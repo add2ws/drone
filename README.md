@@ -1,4 +1,4 @@
-# rutis-pi
+# drone
 
 基于 [rutis](https://github.com/arcships/rutis)（Cordis 的 Rust 实现）构建的轻量级、插件优先 Coding Agent。
 
@@ -7,14 +7,14 @@
 ## 架构概览
 
 ```text
-rutis-pi (CLI + TOML 配置装配 + -p 单次模式)
- ├── rutis-pi-core    核心类型、ToolRegistry（register_scoped 自动卸载）、Session（JSONL）、事件与 Waterfall、AgentDriverPlugin
- ├── rutis-pi-llm     OpenAI-compatible & Anthropic Messages 双协议轻量 SSE 流式客户端（LlmPlugin）
- ├── rutis-pi-tools   四内置工具：read / write / edit / bash（BuiltinToolsPlugin）
- ├── rutis-pi-rules   规则文件自动发现与 AgentPreStep waterfall 注入（RulesPlugin）
- ├── rutis-pi-skills  SKILL.md 目录注入 + 按需加载 skill 工具（SkillsPlugin）
- ├── rutis-pi-mcp     基于官方 rmcp 的 MCP 客户端：Stdio + Streamable HTTP，每 Server 独立 Fiber 隔离（McpPlugin）
- └── rutis-pi-tui     基于 Ratatui 的交互式终端界面（TuiPlugin）
+drone (CLI + TOML 配置装配 + -p 单次模式)
+ ├── drone-core    核心类型、ToolRegistry（register_scoped 自动卸载）、Session（JSONL）、事件与 Waterfall、AgentDriverPlugin
+ ├── drone-llm     OpenAI-compatible & Anthropic Messages 双协议轻量 SSE 流式客户端（LlmPlugin）
+ ├── drone-tools   四内置工具：read / write / edit / bash（BuiltinToolsPlugin）
+ ├── drone-rules   规则文件自动发现与 AgentPreStep waterfall 注入（RulesPlugin）
+ ├── drone-skills  SKILL.md 目录注入 + 按需加载 skill 工具（SkillsPlugin）
+ ├── drone-mcp     基于官方 rmcp 的 MCP 客户端：Stdio + Streamable HTTP，每 Server 独立 Fiber 隔离（McpPlugin）
+ └── drone-tui     基于 Ratatui 的交互式终端界面（TuiPlugin）
 ```
 
 ### 插件生命周期与扩展点
@@ -34,32 +34,32 @@ cargo test --workspace
 
 ### 配置
 
-复制 [rutis-pi.example.toml](rutis-pi.example.toml) 到 `.rutis-pi/config.toml` 或 `~/.rutis-pi/config.toml`，或直接使用环境变量与命令行参数：
+复制 [drone.example.toml](drone.example.toml) 到 `.drone/config.toml` 或 `~/.drone/config.toml`，或直接使用环境变量与命令行参数：
 
-- 通用环境变量：`RUTIS_PI_BASE_URL`、`RUTIS_PI_API_KEY`、`RUTIS_PI_MODEL`
+- 通用环境变量：`DRONE_BASE_URL`、`DRONE_API_KEY`、`DRONE_MODEL`
 - 协议回退环境变量：`OPENAI_BASE_URL` / `OPENAI_API_KEY`、`ANTHROPIC_BASE_URL` / `ANTHROPIC_API_KEY`
 
 ### 常用命令
 
 ```bash
 # 查看已加载的插件、工具、规则、Skills 与 MCP 状态
-cargo run -p rutis-pi -- --list-plugins
+cargo run -p drone -- --list-plugins
 
 # 非交互单次执行（流式输出到 stdout，工具日志输出到 stderr）
-cargo run -p rutis-pi -- -p "检查当前目录的 Cargo.toml"
+cargo run -p drone -- -p "检查当前目录的 Cargo.toml"
 
 # 指定 OpenAI-compatible 端点与模型
-cargo run -p rutis-pi -- \
+cargo run -p drone -- \
   --provider openai \
   --base-url https://api.openai.com/v1 \
   --model gpt-4o-mini \
   -p "你好"
 
 # 按需禁用任意插件
-cargo run -p rutis-pi -- --no-mcp --no-skills --list-plugins
+cargo run -p drone -- --no-mcp --no-skills --list-plugins
 
 # 启动交互式 Ratatui TUI
-cargo run -p rutis-pi
+cargo run -p drone
 ```
 
 ### TUI 斜杠命令
@@ -74,6 +74,6 @@ cargo run -p rutis-pi
 
 ## 插件发现规则
 
-- **RulesPlugin**：按全局 `~/.rutis-pi/AGENTS.md` → Git 根目录到当前目录祖先链中的 `AGENTS.md` / `CLAUDE.md` / `SYSTEM.md` → `.rutis-pi/rules/*.md` → `extra_paths` 顺序发现，去重并按字节预算截断。
-- **SkillsPlugin**：扫描 `~/.rutis-pi/skills`、`.agents/skills`、`.rutis-pi/skills` 及 `extra_dirs` 下包含 YAML frontmatter（`name` / `description`）的 `SKILL.md`，在系统提示中注入目录摘要，并通过 `skill` 工具按需读取全文。
+- **RulesPlugin**：按全局 `~/.drone/AGENTS.md` → Git 根目录到当前目录祖先链中的 `AGENTS.md` / `CLAUDE.md` / `SYSTEM.md` → `.drone/rules/*.md` → `extra_paths` 顺序发现，去重并按字节预算截断。
+- **SkillsPlugin**：扫描 `~/.drone/skills`、`.agents/skills`、`.drone/skills` 及 `extra_dirs` 下包含 YAML frontmatter（`name` / `description`）的 `SKILL.md`，在系统提示中注入目录摘要，并通过 `skill` 工具按需读取全文。
 - **McpPlugin**：支持 `stdio` 与 `streamable_http` 两种传输协议，工具以 `mcp__{server}__{tool}`（或自定义 `tool_prefix`）注册到 `ToolRegistry`。

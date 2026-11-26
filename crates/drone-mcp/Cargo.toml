@@ -1,0 +1,21 @@
+[package]
+name = "drone-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rutis.workspace = true
+drone-core.workspace = true
+rmcp.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+http = "1"
+tracing.workspace = true
+
+[dev-dependencies]
+rmcp = { version = "3.11", features = ["client", "server", "transport-child-process", "transport-streamable-http-client-reqwest", "transport-io", "macros"] }

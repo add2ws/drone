@@ -1,0 +1,32 @@
+[package]
+name = "drone"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "drone"
+path = "src/main.rs"
+
+[dependencies]
+rutis.workspace = true
+drone-core.workspace = true
+drone-llm.workspace = true
+drone-tools.workspace = true
+drone-rules.workspace = true
+drone-skills.workspace = true
+drone-mcp.workspace = true
+drone-tui.workspace = true
+tokio.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+dirs.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+rmcp = { version = "3.11", features = ["client", "server", "transport-io"] }
