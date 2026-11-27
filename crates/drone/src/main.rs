@@ -1,6 +1,6 @@
 mod config;
 
-use std::io::{self, Write};
+use std::io::{self, IsTerminal, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Duration;
@@ -97,25 +97,39 @@ struct Cli {
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
-        )
-        .with_writer(io::stderr)
-        .init();
+    let cli = Cli::parse();
+    let is_tui = cli.print.is_none() && !cli.list_plugins;
 
-    match run().await {
+    if is_tui && std::env::var_os("RUST_LOG").is_none() {
+        tracing_subscriber::fmt()
+            .with_env_filter(tracing_subscriber::EnvFilter::new("off"))
+            .with_writer(io::sink)
+            .init();
+    } else {
+        tracing_subscriber::fmt()
+            .with_env_filter(
+                tracing_subscriber::EnvFilter::try_from_default_env()
+                    .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
+            )
+            .with_writer(io::stderr)
+            .init();
+    }
+
+    match run(cli).await {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("error: {e}");
+            let _ = io::stderr().flush();
             ExitCode::FAILURE
         }
     }
 }
 
-async fn run() -> Result<(), String> {
-    let cli = Cli::parse();
+async fn shutdown_with_timeout(root: &Ctx) {
+    let _ = tokio::time::timeout(Duration::from_secs(5), root.shutdown()).await;
+}
+
+async fn run(cli: Cli) -> Result<(), String> {
     let cwd = cli
         .cwd
         .unwrap_or_else(|| std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")));
@@ -191,7 +205,8 @@ async fn run() -> Result<(), String> {
     // Mode A: --list-plugins inspection
     if cli.list_plugins {
         print_plugin_inventory(&root, cfg_path.as_deref(), &llm_cfg.protocol.to_string(), &llm_cfg.model);
-        let _ = root.shutdown().await;
+        let _ = io::stdout().flush();
+        shutdown_with_timeout(&root).await;
         return Ok(());
     }
 
@@ -203,12 +218,22 @@ async fn run() -> Result<(), String> {
             .ok_or_else(|| "Agent service missing".to_owned())?;
         let res = agent.followup(prompt).await;
         println!();
-        let _ = root.shutdown().await;
+        let _ = io::stdout().flush();
+        let _ = io::stderr().flush();
+        shutdown_with_timeout(&root).await;
         res.map(|_| ()).map_err(|e| e.to_string())?;
         return Ok(());
     }
 
     // Mode C: Interactive Ratatui TUI
+    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
+        shutdown_with_timeout(&root).await;
+        return Err(
+            "interactive TUI requires a TTY (stdin/stdout are not a terminal); use `-p \"<prompt>\"` for non-interactive mode"
+                .to_owned(),
+        );
+    }
+
     root.plugin(TuiPlugin)
         .running(ready_timeout)
         .await
@@ -220,7 +245,7 @@ async fn run() -> Result<(), String> {
         provider: llm_cfg.protocol.to_string(),
     };
     let tui_res = run_tui(&root, meta).await;
-    let _ = root.shutdown().await;
+    shutdown_with_timeout(&root).await;
     tui_res.map_err(|e| format!("TUI error: {e}"))
 }
 

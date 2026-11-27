@@ -111,7 +111,7 @@ pub fn parse_sse_stream(
                     Some(Ok(bytes)) => buf.extend_from_slice(&bytes),
                     Some(Err(err)) => {
                         return Some((
-                            Err(LlmError::Http(err.to_string())),
+                            Err(LlmError::Http(crate::format_error_chain(&err))),
                             (byte_stream, buf, cur_event, cur_data, cancel, true),
                         ));
                     }

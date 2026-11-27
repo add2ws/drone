@@ -236,14 +236,12 @@ pub fn decode_anthropic_sse(
                         }
                     }
                     "error" => {
-                        let msg = val
-                            .get("error")
-                            .and_then(|e| e.get("message"))
-                            .and_then(Value::as_str)
-                            .unwrap_or(data);
+                        let detail = crate::extract_json_error_summary(&val)
+                            .map(|s| format!("{s}\nraw: {data}"))
+                            .unwrap_or_else(|| data.to_owned());
                         events.push(Err(LlmError::Api {
-                            status: 0,
-                            body: msg.to_owned(),
+                            status: 200,
+                            body: detail,
                         }));
                     }
                     _ => {}

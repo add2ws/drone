@@ -432,7 +432,7 @@ dependencies = [
 
 [[package]]
 name = "drone"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "dirs",
@@ -456,7 +456,7 @@ dependencies = [
 
 [[package]]
 name = "drone-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -474,7 +474,7 @@ dependencies = [
 
 [[package]]
 name = "drone-llm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "drone-core",
  "futures",
@@ -489,7 +489,7 @@ dependencies = [
 
 [[package]]
 name = "drone-mcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "drone-core",
  "futures",
@@ -505,7 +505,7 @@ dependencies = [
 
 [[package]]
 name = "drone-rules"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dirs",
  "drone-core",
@@ -518,7 +518,7 @@ dependencies = [
 
 [[package]]
 name = "drone-skills"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dirs",
  "drone-core",
@@ -535,7 +535,7 @@ dependencies = [
 
 [[package]]
 name = "drone-tools"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "drone-core",
  "futures",
@@ -549,7 +549,7 @@ dependencies = [
 
 [[package]]
 name = "drone-tui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "crossterm",
  "drone-core",

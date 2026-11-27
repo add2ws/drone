@@ -145,6 +145,17 @@ pub fn decode_openai_sse(
                             ))));
                         }
                         Ok(val) => {
+                            if val.get("error").is_some() {
+                                let detail = crate::extract_json_error_summary(&val)
+                                    .map(|s| format!("{s}\nraw: {data}"))
+                                    .unwrap_or_else(|| data.to_owned());
+                                events.push(Err(LlmError::Api {
+                                    status: 200,
+                                    body: detail,
+                                }));
+                                return futures::stream::iter(events);
+                            }
+
                             if let Some(usage) = val.get("usage").and_then(Value::as_object) {
                                 let input_tokens = usage
                                     .get("prompt_tokens")
